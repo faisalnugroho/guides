@@ -58,11 +58,11 @@ npx hardhat bridge --amount 0.1
 
 You can bridge any supported ERC20 token.
 
-WETH on goerli: 0xB4FBF271143F4FBf7B91A5ded31805e42b2208d6
+WETH on sepolia: 0xB4FBF271143F4FBf7B91A5ded31805e42b2208d6
 
-WETH on base-goerli: 0x4200000000000000000000000000000000000006
+WETH on base-sepolia: 0x4200000000000000000000000000000000000006
 
-If you need WETH, you can wrap easily on [uniswap](https://app.uniswap.org/#/swap?chain=goerli)
+If you need WETH, you can wrap easily on [uniswap](https://app.uniswap.org/#/swap?chain=sepolia)
 
 Cross-chain token addresses can be found in the [Optimism Token List](https://github.com/ethereum-optimism/ethereum-optimism.github.io)
 
@@ -103,7 +103,7 @@ Lastly, you can finalize the transaction with
 npx hardhat finalizeWithdrawal --tx {your transaction hash from above}
 ```
 
-The same flow can be used for ERC20 tokens. Make sure that the token is supported by the bridge by checking the l2 base, base-goerli addresses and l1 ethereum, goerli addresses in the [optimism token list](https://github.com/ethereum-optimism/ethereum-optimism.github.io)
+The same flow can be used for ERC20 tokens. Make sure that the token is supported by the bridge by checking the l2 base, base-sepolia addresses and l1 ethereum, sepolia addresses in the [optimism token list](https://github.com/ethereum-optimism/ethereum-optimism.github.io)
 
 ```
 npx hardhat withdrawToken --amount 0.01 --token 0x4200000000000000000000000000000000000006

@@ -29,7 +29,7 @@ const optimismPortalAbi = require('./abi/optimismPortal.json');
 require('@nomicfoundation/hardhat-toolbox');
 require('@nomicfoundation/hardhat-ethers');
 
-const l2ExplorerApi = 'https://base-goerli.blockscout.com/api';
+const l2ExplorerApi = 'https://base-sepolia.blockscout.com/api';
 const l1StandardBridge = '0xfA6D8Ee5BE770F84FC001D098C4bD604Fe01284a';
 const l2StandardBridge = '0x4200000000000000000000000000000000000010';
 const l2ToL1MessagePasser = '0x4200000000000000000000000000000000000016';
@@ -45,7 +45,7 @@ const getBaseWallet = () => {
 
   // Create a provider using the wallet
   const provider = new ethers.JsonRpcProvider(
-    hreConfig.networks['base-goerli'].url,
+    hreConfig.networks['base-sepolia'].url,
   );
 
   // Set the provider for the wallet
@@ -59,7 +59,7 @@ const getL1Wallet = () => {
   const wallet = ethers.Wallet.fromPhrase(mnemonic);
 
   // Create a provider using the wallet
-  const provider = new ethers.JsonRpcProvider(hreConfig.networks['goerli'].url);
+  const provider = new ethers.JsonRpcProvider(hreConfig.networks['sepolia'].url);
 
   // Set the provider for the wallet
   const signer = wallet.connect(provider);
@@ -207,7 +207,7 @@ task('balance', "Prints an account's balance").setAction(async (taskArgs) => {
   console.log(ethers.formatEther(balance), 'ETH');
 });
 
-task('bridge', 'Bridges ETH to base-goerli')
+task('bridge', 'Bridges ETH to base-sepolia')
   .addParam('amount', 'The amount to bridge')
   .setAction(async (taskArgs) => {
     const signer = await ethers.provider.getSigner();
@@ -236,10 +236,10 @@ task('bridge', 'Bridges ETH to base-goerli')
     }
   });
 
-task('bridgeToken', 'Bridges erc20 token to base-goerli')
+task('bridgeToken', 'Bridges erc20 token to base-sepolia')
   .addParam('amount', 'The amount to bridge')
-  .addParam('l1token', 'The token address on goerli')
-  .addParam('l2token', 'The token address on base-goerli')
+  .addParam('l1token', 'The token address on sepolia')
+  .addParam('l2token', 'The token address on base-sepolia')
   .setAction(async (taskArgs) => {
     const signer = await ethers.provider.getSigner();
 
@@ -286,7 +286,7 @@ task('bridgeToken', 'Bridges erc20 token to base-goerli')
 
 task(
   'withdraw',
-  'Initiates a native token withdrawal from base-goerli to goerli',
+  'Initiates a native token withdrawal from base-sepolia to sepolia',
 )
   .addParam('amount', 'The amount to bridge')
   .setAction(async (taskArgs) => {
@@ -317,10 +317,10 @@ task(
 
 task(
   'withdrawToken',
-  'Initiates a native token withdrawal from base-goerli to goerli',
+  'Initiates a native token withdrawal from base-sepolia to sepolia',
 )
   .addParam('amount', 'The amount to bridge')
-  .addParam('token', 'The token address on base-goerli')
+  .addParam('token', 'The token address on base-sepolia')
   .setAction(async (taskArgs) => {
     const signer = await getBaseWallet();
 
@@ -346,7 +346,7 @@ task(
 
 task(
   'proveWithdrawal',
-  'Proves a native token withdrawal from base-goerli to goerli',
+  'Proves a native token withdrawal from base-sepolia to sepolia',
 )
   .addParam('tx', 'The transaction hash of the withdrawal')
   .setAction(async (taskArgs) => {
@@ -426,7 +426,7 @@ task(
 
 task(
   'finalizeWithdrawal',
-  'Finalizes a native token withdrawal from base-goerli to goerli',
+  'Finalizes a native token withdrawal from base-sepolia to sepolia',
 )
   .addParam('tx', 'The transaction hash of the withdrawal')
   .setAction(async (taskArgs) => {
@@ -556,18 +556,18 @@ task('fetchWithdrawals', 'Fetchs all withdrawals')
 /** @type import('hardhat/config').HardhatUserConfig */
 const hreConfig = {
   solidity: '0.8.17',
-  defaultNetwork: 'goerli',
+  defaultNetwork: 'sepolia',
   networks: {
     hardhat: {},
-    goerli: {
-      url: 'https://eth-goerli.g.alchemy.com/v2/' + alchemyKey,
+    sepolia: {
+      url: 'https://eth-sepolia.g.alchemy.com/v2/' + alchemyKey,
       accounts: {
         mnemonic,
       },
       gasPrice: 1000000000,
     },
-    'base-goerli': {
-      url: 'https://goerli.base.org',
+    'base-sepolia': {
+      url: 'https://sepolia.base.org',
       accounts: {
         mnemonic,
       },
